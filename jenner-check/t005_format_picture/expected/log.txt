@@ -1,0 +1,26 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          proc format;
+4          picture dtpic
+5          other='%Y-%0m-%0d %0H:%0M:%0S' (datatype=datetime);
+6          run;
+NOTE: Format DTPIC has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+7
+8          data yyyymmdd_hhmmss;
+9          format X dtpic.;
+10         hhmmss = compress(put(time(),time8.),'','dk');
+11         X = datetime();
+12         run;
+
+NOTE: The data set WORK.YYYYMMDD_HHMMSS has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

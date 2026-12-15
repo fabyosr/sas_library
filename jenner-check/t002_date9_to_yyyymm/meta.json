@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_date9_to_yyyymm",
+  "source_file": "date9_to_yyyymm.sas",
+  "source_blob_sha": "122743f6700e27c6e8bedd1ced6a483cbe052171",
+  "source_commit": "c3ec92af6eaaa5f1087e013e2798b135f8f30b84",
+  "notes": "proc sql yymmn6 conversion; script unmodified, autoexec caps obs"
+}

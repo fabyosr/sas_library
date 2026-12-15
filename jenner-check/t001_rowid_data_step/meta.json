@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_rowid_data_step",
+  "source_file": "add_row_id_with_data_step.sas",
+  "source_blob_sha": "27104a6ada8fd93eeee5ff9b4a003b65e9de5d60",
+  "source_commit": "c3ec92af6eaaa5f1087e013e2798b135f8f30b84",
+  "notes": "data step row id; script unmodified, autoexec caps obs"
+}

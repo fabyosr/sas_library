@@ -1,0 +1,60 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          DATA TMP_SMALL_TABLE; * CREATE A SMALL TABLE OF PRODUCTS;
+4          INFILE DATALINES DLM=',';
+5          INPUT ID_PRODUCT PRODUCT :$10. PRICE ; * : IS FOR DATALINES WITH VARYING LENGTH;
+6          DATALINES;
+12         ;
+13         RUN;
+
+NOTE: The data set WORK.TMP_SMALL_TABLE has 5 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+14
+15         %MACRO RAND_BETWEEN(MIN, MAX); /* CREATE MACRO TO GENEREATE A RANGE RANDOM NUMBER; */
+16            (&MIN + FLOOR((1+&MAX-&MIN)*RAND("UNIFORM")));
+17         %MEND;
+18
+19         DATA TMP_BIG_TABLE; * CREATE A BIG TABLE OF PRODUCTS SALE;
+20           DO ID_SALE=1 TO 1000000;
+21              ID_PRODUCT = %RAND_BETWEEN(1,5);
+22              OUTPUT;
+23           END;
+24         RUN;
+
+NOTE: The data set WORK.TMP_BIG_TABLE has 1000 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           1.11 seconds
+      cpu time            1.11 seconds
+      
+
+25
+26         DATA TMP_JOIN_SMALL_BIG (COMPRESS=CHAR BUFSIZE=2048K); * CREATE TABLE USING HASH;
+27           IF 0 THEN SET TMP_SMALL_TABLE; /* SMALL HASH TABLE */
+28           DECLARE HASH HT (DATASET: 'TMP_SMALL_TABLE'); /* DECLARE THE NAME CLIENTE FOR HASH */
+29           HT.DEFINEKEY ('ID_PRODUCT'); /* IDENTIFY FIELDS TO USE AS KEYS */
+30           HT.DEFINEDATA ('PRODUCT'); /* IDENTIFY FIELDS TO USE AS DATA */
+31           HT.DEFINEDATA ('PRICE'); /* IDENTIFY FIELDS TO USE AS DATA */
+32           HT.DEFINEDONE (); /* COMPLETE HASH TABLE DEFINITION */
+33
+34           DO UNTIL (EOF2) ; /* LOOP TO READ RECORDS FROM BIG TABLE */
+35              SET TMP_BIG_TABLE END = EOF2;
+36              CALL MISSING(PRODUCT); /* INITIALIZES VARIABLE TO BE COMPLETED */
+37              CALL MISSING(PRICE); /* INITIALIZES VARIABLE TO BE COMPLETED */
+38              IF HT.FIND(KEY:ID_PRODUCT)=0 THEN OUTPUT; /* LOOKUP EACH ID_PROCUCT IN HASH PLAN */
+39           END;
+40           STOP;
+41         RUN;
+
+NOTE: There were 100 observations read from the data set WORK.TMP_BIG_TABLE.
+NOTE: The data set WORK.TMP_JOIN_SMALL_BIG has 100 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+42

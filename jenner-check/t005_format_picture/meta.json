@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_format_picture",
+  "source_file": "proc_format_pict.sas",
+  "source_blob_sha": "fe7dde5fa0c0f378213069b1d4a9deeaf8fa4ecb",
+  "source_commit": "c3ec92af6eaaa5f1087e013e2798b135f8f30b84",
+  "notes": "proc format picture datetime; script unmodified, autoexec caps obs"
+}

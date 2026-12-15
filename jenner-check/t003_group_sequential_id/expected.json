@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-15T05:51:58.973658Z",
+  "_captured_run_id": "r_b7e94f69cd614a0996c6f3bfd8c2d2c0",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.TMP_DADOS has 8 observations and 1 variables.",
+    "NOTE: The data set WORK.TMP_SEQ has 8 observations and 2 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_hash_join",
+  "source_file": "join_with_hash_object.sas",
+  "source_blob_sha": "e05d05e5b2a9b3450833eeacf1b982b9cda0f298",
+  "source_commit": "c3ec92af6eaaa5f1087e013e2798b135f8f30b84",
+  "notes": "hash object join; script unmodified, autoexec caps obs"
+}
