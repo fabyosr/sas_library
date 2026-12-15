@@ -1,0 +1,35 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          DATA TMP_DADOS;
+4          INPUT GRUPO $10.;
+5          DATALINES;
+14         ;
+15         RUN;
+
+NOTE: The data set WORK.TMP_DADOS has 8 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+16         DATA TMP_SEQ;
+17           SET TMP_DADOS;
+18           BY GRUPO;
+19           IF FIRST.GRUPO THEN DO;
+20              SEQ=1;
+21           END;
+22           ELSE
+23           DO;
+24              SEQ + 1;
+25           END;
+26           OUTPUT;
+27         RUN;
+
+NOTE: There were 8 observations read from the data set WORK.TMP_DADOS.
+NOTE: The data set WORK.TMP_SEQ has 8 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

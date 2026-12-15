@@ -1,0 +1,17 @@
+{
+  "_captured_at": "2026-12-15T05:51:58.905167Z",
+  "_captured_run_id": "r_d977c1c8409d41619776f171e6e02aff",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.TMP_DATAS has 4 observations and 1 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

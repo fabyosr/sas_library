@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-15T05:51:59.022009Z",
+  "_captured_run_id": "r_1fcec81f25ae4f9da4e0ac919e1d05a0",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.TMP_SMALL_TABLE has 5 observations and 3 variables.",
+    "NOTE: The data set WORK.TMP_JOIN_SMALL_BIG has 100 observations and 4 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

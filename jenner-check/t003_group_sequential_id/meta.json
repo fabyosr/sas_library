@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_group_sequential_id",
+  "source_file": "group_sequential_id.sas",
+  "source_blob_sha": "cf2f9c945e0fe5a3084d73c73d4a8fb33e9120fe",
+  "source_commit": "c3ec92af6eaaa5f1087e013e2798b135f8f30b84",
+  "notes": "by-group sequence; script unmodified, autoexec caps obs"
+}

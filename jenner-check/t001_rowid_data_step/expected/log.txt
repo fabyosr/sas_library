@@ -1,0 +1,32 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          DATA TMP_DATAS;
+4          FORMAT DT_COMPRA 8.;
+5          INFORMAT DT_COMPRA $8.;
+6          INPUT DT_COMPRA;
+7          DATALINES;
+12         ;
+13
+14         RUN;
+
+NOTE: The data set WORK.TMP_DATAS has 4 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+15
+16         DATA TMP_ROWID; * GERA TABELA COM ROW ID;
+17         SYSECHO "Criando um campo sequencial com o row id";
+18         SET TMP_DATAS;
+19         ROW_ID=_N_;
+20         RUN;
+
+NOTE: There were 4 observations read from the data set WORK.TMP_DATAS.
+NOTE: The data set WORK.TMP_ROWID has 4 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
